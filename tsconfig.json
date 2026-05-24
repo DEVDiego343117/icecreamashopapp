@@ -3,14 +3,28 @@
   "compilerOptions": {
     "strict": true,
     "paths": {
-      "@src/*": ["./src/*"],
-      "@components/*": ["./src/components/*"],
-      "@config/*": ["./src/config/*"],
-      "@db/*": ["./src/db/*"],
-      "@queries/*": ["./src/queries/*"],
-      "@assets/*": ["./src/assets/*"],
-      "@migrations/*": ["./drizzle/*"]
+      "@src/*": [
+        "./src/*"
+      ],
+      "@components/*": [
+        "./src/components/*"
+      ],
+      "@assets/*": [
+        "./src/assets/*"
+      ]
     }
   },
-  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]
+  "include": [
+    "**/*.ts",
+    "**/*.tsx"
+  ],
+  "exclude": [
+    "src/screen",
+    "src/db",
+    "src/queries",
+    "src/config",
+    "src/components/ui",
+    "src/hooks/useMediaLibraryPermission.tsx",
+    "drizzle"
+  ]
 }

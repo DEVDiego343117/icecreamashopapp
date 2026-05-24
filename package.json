@@ -1,6 +1,6 @@
 {
-  "name": "todo_expo",
-  "main": "expo-router/entry",
+  "name": "green-scoop",
+  "main": "index.js",
   "version": "1.0.0",
   "scripts": {
     "start": "expo start",
@@ -13,12 +13,16 @@
     "migrate": "drizzle-kit migrate --config=src/config/drizzle.config.ts"
   },
   "dependencies": {
+    "@expo-google-fonts/inter": "^0.4.2",
+    "@expo-google-fonts/plus-jakarta-sans": "^0.4.2",
     "@expo/vector-icons": "^15.0.3",
+    "@react-native-async-storage/async-storage": "2.2.0",
     "@react-native-community/datetimepicker": "9.1.0",
     "@react-navigation/bottom-tabs": "^7.4.0",
     "@react-navigation/drawer": "^7.5.0",
     "@react-navigation/elements": "^2.6.3",
     "@react-navigation/native": "^7.1.8",
+    "@react-navigation/native-stack": "^7.15.1",
     "drizzle-orm": "^0.45.1",
     "expo": "^56.0.0",
     "expo-constants": "~56.0.14",
@@ -29,7 +33,6 @@
     "expo-image-picker": "~56.0.12",
     "expo-linking": "~56.0.11",
     "expo-notifications": "~56.0.12",
-    "expo-router": "~56.2.5",
     "expo-splash-screen": "~56.0.9",
     "expo-sqlite": "~56.0.4",
     "expo-status-bar": "~56.0.4",

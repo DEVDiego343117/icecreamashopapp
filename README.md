@@ -1,63 +1,94 @@
-# Welcome to your Expo app 👋
+# Green Scoop
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Premium mobile app for a healthy ice cream shop. Built with **Expo**, **React Native**, **SQLite**, **React Navigation**, and **Zustand**.
 
-## Get started
+## Features
 
-1. Install dependencies
+- Authentication (login / register) with AsyncStorage session
+- Home with hero, search, categories, featured & popular carousels
+- Product detail & cart with Zustand
+- Checkout with SQLite order persistence
+- Order history & order detail
+- Profile & logout
+- Floating bottom tab bar
 
-   ```bash
-   npm install
-   ```
+## Tech stack
 
-2. Start the app
+| Layer | Technology |
+|-------|------------|
+| UI | React Native, Expo Image, Reanimated |
+| Navigation | React Navigation (native stack + bottom tabs) |
+| Database | expo-sqlite (5 tables, seed data, CRUD repos) |
+| State | Zustand (cart), Context (auth) |
+| Session | AsyncStorage |
 
-   ```bash
-   npx expo start
-   ```
+## Project structure
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+src/
+├── App.tsx                 # Root + fonts + DB init
+├── assets/
+├── components/             # Reusable UI
+├── constants/              # Image URLs
+├── database/               # SQLite schema, seed, repositories
+├── hooks/                  # useAuth, useRootNavigation
+├── navigation/             # Navigators + floating tab bar
+├── screens/                # All app screens
+├── services/               # Auth & session
+├── store/                  # cartStore (Zustand)
+├── styles/                 # theme.ts design system
+└── utils/                  # format helpers
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Getting started
 
-## Learn more
+```bash
+npm install
+npx expo start --clear
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+> **SDK 56:** This app uses **React Navigation** only (not `expo-router`). Do not install `expo-router` alongside `@react-navigation/*` — Metro will fail with error 500.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### If Metro fails or port is busy
 
-## Join the community
+```bash
+# Stop any running Expo/Metro process, then:
+npx expo start --clear
+```
 
-Join our community of developers creating universal apps.
+Press `a` for Android or `i` for iOS simulator.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### Demo account
 
-# Libraries
+- **Email:** `demo@greenscoop.com`
+- **Password:** `demo1234`
 
-- Expo SQLite
-- React Native Reanimated =>
-- Drizzle ORM =>
-- @react-native-community/datetimepicker
-  <!-- - React Hook Form => -->
-  <!-- - Zustand => -->
+## Database tables
 
-# Migrations
+1. `usuarios` — users
+2. `categorias` — Vegano, Keto, Sin azúcar, Proteico
+3. `productos` — 12 sample healthy ice creams
+4. `pedidos` — orders
+5. `detalle_pedido` — order line items
 
--
+## Design
+
+- White background, soft green palette (`#2D6A4F`, `#52B788`, `#D8F3DC`)
+- Plus Jakarta Sans typography
+- Rounded cards, soft shadows, floating tab bar
+- Skeleton loaders on home grid
+
+## Notes for production
+
+- Hash passwords (e.g. bcrypt) before shipping
+- Add secure token-based auth if syncing with a backend
+- Replace placeholder Unsplash URLs with CDN assets
+
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm start` | Start Expo dev server |
+| `npm run android` | Run on Android |
+| `npm run ios` | Run on iOS |
+| `npm run lint` | ESLint |
