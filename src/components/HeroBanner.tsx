@@ -7,10 +7,9 @@ export function HeroBanner() {
   return (
     <View style={styles.container}>
       <Image
-        source={{ uri: HERO_IMAGE }}
+        source={HERO_IMAGE}
         style={styles.image}
         contentFit="cover"
-        cachePolicy="memory-disk"
       />
       <View style={styles.overlay}>
         <View style={styles.badge}>

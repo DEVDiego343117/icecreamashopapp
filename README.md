@@ -78,11 +78,21 @@ Press `a` for Android or `i` for iOS simulator.
 - Rounded cards, soft shadows, floating tab bar
 - Skeleton loaders on home grid
 
+## Imágenes de productos
+
+Las fotos originales en `src/assets/images/*.jpg` pueden pesar varios MB y provocar cierres en el dispositivo. Usa versiones optimizadas:
+
+```bash
+npm run optimize-images
+```
+
+Esto genera `thumbs/` (~320px, para listas) y `detail/` (~720px, para detalle de producto). Tras agregar fotos nuevas, vuelve a ejecutar el script.
+
 ## Notes for production
 
 - Hash passwords (e.g. bcrypt) before shipping
 - Add secure token-based auth if syncing with a backend
-- Replace placeholder Unsplash URLs with CDN assets
+- Run `npm run optimize-images` before release builds
 
 ## Scripts
 

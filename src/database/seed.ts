@@ -1,5 +1,92 @@
-import { PRODUCT_IMAGES } from '@src/constants/images';
+import { PRODUCT_IMAGE_KEY_BY_NAME } from '@src/constants/images';
 import { getDatabase } from './connection';
+
+const PRODUCTS = [
+  {
+    nombre: 'Matcha Dream',
+    descripcion: 'Helado vegano de matcha con leche de coco y vainilla natural.',
+    precio: 6.5,
+    calorias: 120,
+    categoria_id: 1,
+  },
+  {
+    nombre: 'Berry Bliss',
+    descripcion: 'Frutos rojos orgánicos, base de almendra y stevia.',
+    precio: 5.9,
+    calorias: 95,
+    categoria_id: 3,
+  },
+  {
+    nombre: 'Keto Vanilla',
+    descripcion: 'Vainilla madagascar con MCT y cero azúcares añadidos.',
+    precio: 7.2,
+    calorias: 180,
+    categoria_id: 2,
+  },
+  {
+    nombre: 'Protein Choco',
+    descripcion: 'Cacao 70%, 22g proteína whey isolate por porción.',
+    precio: 8.5,
+    calorias: 210,
+    categoria_id: 4,
+  },
+  {
+    nombre: 'Avocado Lime',
+    descripcion: 'Aguacate cremoso con lima y edulcorante natural.',
+    precio: 6.0,
+    calorias: 140,
+    categoria_id: 1,
+  },
+  {
+    nombre: 'Coconut Keto',
+    descripcion: 'Coco tostado, monk fruit y grasas saludables.',
+    precio: 7.0,
+    calorias: 165,
+    categoria_id: 2,
+  },
+  {
+    nombre: 'Mango Zero',
+    descripcion: 'Mango alpino sin azúcar, textura sedosa.',
+    precio: 5.5,
+    calorias: 88,
+    categoria_id: 3,
+  },
+  {
+    nombre: 'Peanut Power',
+    descripcion: 'Mantequilla de maní proteica con chips de cacao.',
+    precio: 8.0,
+    calorias: 230,
+    categoria_id: 4,
+  },
+  {
+    nombre: 'Pistachio Green',
+    descripcion: 'Pistacho vegano con espirulina para color natural.',
+    precio: 7.8,
+    calorias: 135,
+    categoria_id: 1,
+  },
+  {
+    nombre: 'Blue Spirulina',
+    descripcion: 'Limón, spirulina y probióticos en cada scoop.',
+    precio: 6.8,
+    calorias: 110,
+    categoria_id: 3,
+  },
+  {
+    nombre: 'Almond Crunch',
+    descripcion: 'Keto con almendras tostadas y caramelo sin azúcar.',
+    precio: 7.5,
+    calorias: 195,
+    categoria_id: 2,
+  },
+  {
+    nombre: 'Strawberry Fit',
+    descripcion: 'Fresa fresca con aislado de suero y colágeno.',
+    precio: 8.2,
+    calorias: 200,
+    categoria_id: 4,
+  },
+] as const;
 
 export function seedDatabase(): void {
   const db = getDatabase();
@@ -21,19 +108,14 @@ export function seedDatabase(): void {
     INSERT INTO usuarios (nombre, correo, contraseña, tipo_usuario) VALUES
       ('Demo User', 'demo@greenscoop.com', 'demo1234', 'cliente'),
       ('Admin Green', 'admin@greenscoop.com', 'admin1234', 'admin');
-
-    INSERT INTO productos (nombre, descripcion, precio, calorias, imagen, disponible, categoria_id) VALUES
-      ('Matcha Dream', 'Helado vegano de matcha con leche de coco y vainilla natural.', 6.50, 120, '${PRODUCT_IMAGES.matcha}', 1, 1),
-      ('Berry Bliss', 'Frutos rojos orgánicos, base de almendra y stevia.', 5.90, 95, '${PRODUCT_IMAGES.berry}', 1, 3),
-      ('Keto Vanilla', 'Vainilla madagascar con MCT y cero azúcares añadidos.', 7.20, 180, '${PRODUCT_IMAGES.vanilla}', 1, 2),
-      ('Protein Choco', 'Cacao 70%, 22g proteína whey isolate por porción.', 8.50, 210, '${PRODUCT_IMAGES.chocolate}', 1, 4),
-      ('Avocado Lime', 'Aguacate cremoso con lima y edulcorante natural.', 6.00, 140, '${PRODUCT_IMAGES.avocado}', 1, 1),
-      ('Coconut Keto', 'Coco tostado, monk fruit y grasas saludables.', 7.00, 165, '${PRODUCT_IMAGES.coconut}', 1, 2),
-      ('Mango Zero', 'Mango alpino sin azúcar, textura sedosa.', 5.50, 88, '${PRODUCT_IMAGES.mango}', 1, 3),
-      ('Peanut Power', 'Mantequilla de maní proteica con chips de cacao.', 8.00, 230, '${PRODUCT_IMAGES.peanut}', 1, 4),
-      ('Pistachio Green', 'Pistacho vegano con espirulina para color natural.', 7.80, 135, '${PRODUCT_IMAGES.pistachio}', 1, 1),
-      ('Blue Spirulina', 'Limón, spirulina y probióticos en cada scoop.', 6.80, 110, '${PRODUCT_IMAGES.blue}', 1, 3),
-      ('Almond Crunch', 'Keto con almendras tostadas y caramelo sin azúcar.', 7.50, 195, '${PRODUCT_IMAGES.almond}', 1, 2),
-      ('Strawberry Fit', 'Fresa fresca con aislado de suero y colágeno.', 8.20, 200, '${PRODUCT_IMAGES.strawberry}', 1, 4);
   `);
+
+  for (const p of PRODUCTS) {
+    const imageKey = PRODUCT_IMAGE_KEY_BY_NAME[p.nombre];
+    db.runSync(
+      `INSERT INTO productos (nombre, descripcion, precio, calorias, imagen, disponible, categoria_id)
+       VALUES (?, ?, ?, ?, ?, 1, ?)`,
+      [p.nombre, p.descripcion, p.precio, p.calorias, imageKey, p.categoria_id],
+    );
+  }
 }

@@ -17,14 +17,5 @@
   "include": [
     "**/*.ts",
     "**/*.tsx"
-  ],
-  "exclude": [
-    "src/screen",
-    "src/db",
-    "src/queries",
-    "src/config",
-    "src/components/ui",
-    "src/hooks/useMediaLibraryPermission.tsx",
-    "drizzle"
   ]
 }

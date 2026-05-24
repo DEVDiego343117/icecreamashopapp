@@ -60,23 +60,16 @@ export default function HomeScreen(_props: HomeScreenProps) {
     setProducts(getAllProductos());
   }, [search, selectedCategory]);
 
-  const gridData = useMemo(() => products, [products]);
-
   const openProduct = (productId: number) => {
     rootNav.navigate('ProductDetail', { productId });
   };
 
-  return (
-    <View style={[styles.container, { paddingTop: insets.top }]}>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scroll}
-      >
+  const listHeader = useMemo(
+    () => (
+      <>
         <View style={styles.header}>
-          <View>
-            <Text style={styles.greeting}>Green Scoop</Text>
-            <Text style={styles.headline}>¿Qué scoop te apetece hoy?</Text>
-          </View>
+          <Text style={styles.greeting}>Green Scoop</Text>
+          <Text style={styles.headline}>¿Qué scoop te apetece hoy?</Text>
         </View>
 
         <SearchBar value={search} onChangeText={setSearch} />
@@ -124,6 +117,10 @@ export default function HomeScreen(_props: HomeScreenProps) {
               )}
               showsHorizontalScrollIndicator={false}
               contentContainerStyle={styles.carousel}
+              initialNumToRender={3}
+              maxToRenderPerBatch={4}
+              windowSize={5}
+              removeClippedSubviews
             />
 
             <SectionHeader title="Populares" />
@@ -140,6 +137,10 @@ export default function HomeScreen(_props: HomeScreenProps) {
               )}
               showsHorizontalScrollIndicator={false}
               contentContainerStyle={styles.carousel}
+              initialNumToRender={3}
+              maxToRenderPerBatch={4}
+              windowSize={5}
+              removeClippedSubviews
             />
           </>
         )}
@@ -147,8 +148,16 @@ export default function HomeScreen(_props: HomeScreenProps) {
         <SectionHeader
           title={search ? 'Resultados' : 'Todos los productos'}
         />
+      </>
+    ),
+    [search, selectedCategory, categorias, featured, popular],
+  );
 
-        {loading ? (
+  return (
+    <View style={[styles.container, { paddingTop: insets.top }]}>
+      {loading ? (
+        <View style={styles.scrollPad}>
+          {listHeader}
           <View style={styles.grid}>
             {[1, 2, 3, 4].map((i) => (
               <View key={i} style={styles.gridItem}>
@@ -156,28 +165,38 @@ export default function HomeScreen(_props: HomeScreenProps) {
               </View>
             ))}
           </View>
-        ) : (
-          <View style={styles.grid}>
-            {gridData.map((item) => (
-              <View key={item.id} style={styles.gridItem}>
-                <ProductCard
-                  product={item}
-                  onPress={() => openProduct(item.id)}
-                />
-              </View>
-            ))}
-          </View>
-        )}
-
-        <View style={{ height: 120 }} />
-      </ScrollView>
+        </View>
+      ) : (
+        <FlatList
+          data={products}
+          keyExtractor={(item) => String(item.id)}
+          numColumns={2}
+          ListHeaderComponent={listHeader}
+          renderItem={({ item }) => (
+            <View style={styles.gridItem}>
+              <ProductCard
+                product={item}
+                onPress={() => openProduct(item.id)}
+              />
+            </View>
+          )}
+          contentContainerStyle={styles.scrollPad}
+          columnWrapperStyle={styles.gridRow}
+          showsVerticalScrollIndicator={false}
+          initialNumToRender={6}
+          maxToRenderPerBatch={4}
+          windowSize={7}
+          removeClippedSubviews
+          ListFooterComponent={<View style={{ height: 120 }} />}
+        />
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
-  scroll: { paddingHorizontal: spacing.lg },
+  scrollPad: { paddingHorizontal: spacing.lg },
   header: { marginBottom: spacing.lg },
   greeting: { ...typography.caption, color: colors.primary, fontWeight: '700' },
   headline: { ...typography.h1, color: colors.text, marginTop: 4 },
@@ -188,5 +207,6 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     marginHorizontal: -spacing.xs,
   },
-  gridItem: { width: '50%' },
+  gridRow: { gap: 0 },
+  gridItem: { flex: 1, maxWidth: '50%' },
 });

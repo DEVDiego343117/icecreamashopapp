@@ -1,5 +1,6 @@
 import { Button } from '@src/components/Button';
 import { ScreenHeader } from '@src/components/ScreenHeader';
+import { resolveProductImage } from '@src/constants/images';
 import { getPedidoConDetalle } from '@src/database/repositories/pedidos';
 import type { PedidoConDetalle } from '@src/database/types';
 import type { OrderDetailScreenProps } from '@src/navigation/types';
@@ -43,7 +44,11 @@ export default function OrderDetailScreen({
         {order.detalles.map((d) => (
           <View key={d.id} style={styles.item}>
             {d.producto_imagen ? (
-              <Image source={{ uri: d.producto_imagen }} style={styles.image} />
+              <Image
+                source={resolveProductImage(d.producto_imagen)}
+                style={styles.image}
+                contentFit="cover"
+              />
             ) : null}
             <View style={styles.itemBody}>
               <Text style={styles.itemName}>{d.producto_nombre}</Text>

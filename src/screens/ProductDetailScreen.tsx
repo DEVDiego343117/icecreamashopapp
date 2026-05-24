@@ -1,6 +1,7 @@
 import { Button } from '@src/components/Button';
 import { QuantitySelector } from '@src/components/QuantitySelector';
 import { ScreenHeader } from '@src/components/ScreenHeader';
+import { resolveProductImage } from '@src/constants/images';
 import { getProductoById } from '@src/database/repositories/productos';
 import type { Producto } from '@src/database/types';
 import type { ProductDetailScreenProps } from '@src/navigation/types';
@@ -47,10 +48,9 @@ export default function ProductDetailScreen({
       <ScreenHeader title="" showBack />
       <ScrollView showsVerticalScrollIndicator={false}>
         <Image
-          source={{ uri: product.imagen }}
+          source={resolveProductImage(product.imagen, 'detail')}
           style={styles.image}
           contentFit="cover"
-          cachePolicy="memory-disk"
           transition={150}
         />
         <View style={styles.body}>

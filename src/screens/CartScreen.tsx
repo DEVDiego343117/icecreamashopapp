@@ -1,6 +1,7 @@
 import { Button } from '@src/components/Button';
 import { EmptyState } from '@src/components/EmptyState';
 import { QuantitySelector } from '@src/components/QuantitySelector';
+import { resolveProductImage } from '@src/constants/images';
 import { colors, radius, shadows, spacing, typography } from '@src/styles/theme';
 import { useRootNavigation } from '@src/hooks/useAppNavigation';
 import type { CartScreenProps } from '@src/navigation/types';
@@ -44,10 +45,9 @@ export default function CartScreen({ navigation }: CartScreenProps) {
         renderItem={({ item }) => (
           <View style={styles.card}>
             <Image
-              source={{ uri: item.producto.imagen }}
+              source={resolveProductImage(item.producto.imagen)}
               style={styles.image}
               contentFit="cover"
-              cachePolicy="memory-disk"
             />
             <View style={styles.cardBody}>
               <Text style={styles.name} numberOfLines={1}>

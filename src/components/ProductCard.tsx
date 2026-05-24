@@ -1,3 +1,4 @@
+import { resolveProductImage } from '@src/constants/images';
 import { formatCalories, formatPrice } from '@src/utils/format';
 import type { Producto } from '@src/database/types';
 import { colors, radius, shadows, spacing, typography } from '@src/styles/theme';
@@ -23,11 +24,11 @@ export function ProductCard({
         onPress={onPress}
       >
         <Image
-          source={{ uri: product.imagen }}
+          source={resolveProductImage(product.imagen, 'thumb')}
           style={styles.horizontalImage}
           contentFit="cover"
-          cachePolicy="memory-disk"
-          transition={150}
+          recyclingKey={`thumb-${product.id}`}
+          transition={100}
         />
         <View style={styles.horizontalBody}>
           <Text style={styles.name} numberOfLines={1}>
@@ -47,11 +48,11 @@ export function ProductCard({
       onPress={onPress}
     >
       <Image
-        source={{ uri: product.imagen }}
+        source={resolveProductImage(product.imagen, 'thumb')}
         style={styles.gridImage}
         contentFit="cover"
-        cachePolicy="memory-disk"
-        transition={150}
+        recyclingKey={`grid-${product.id}`}
+        transition={100}
       />
       <View style={styles.badge}>
         <Text style={styles.badgeText}>{product.categoria_nombre}</Text>
